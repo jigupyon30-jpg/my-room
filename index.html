@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>my room</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Aoboshi+One&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400..900&family=Cormorant+Infant:ital,wght@0,300..700;1,300..700&family=Dosis:wght@200..800&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Fira+Code:wght@300..700&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=LINE+Seed+JP&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=M+PLUS+Rounded+1c&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Outfit:wght@100..900&family=Oxygen:wght@300;400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sacramento&family=Shippori+Mincho&family=Shippori+Mincho+B1&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Zen+Kaku+Gothic+Antique&family=Zen+Kaku+Gothic+New&family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <p class="header__label">private sns</p>
+            <h1 class="header__title">my room</h1>
+            <p class="header__text">誰にも見られない、わたしだけの場所。</p>
+
+            <a class="page-link" href="calendar.html">
+                <i class="fa-regular fa-calendar"></i>
+                カレンダーを見る
+            </a>
+        </header>
+
+        <main class="main">
+            <!-- メモ投稿エリア -->
+            <section class="memo-card">
+                <div class="memo-card__head">
+                    <span class="memo-card__icon">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </span>
+                    <div>
+                        <h2 class="memo-card__title">今日のひとこと</h2>
+                        <p class="memo-card__sub">思ったことをそのまま書いてOK</p>
+                    </div>
+                </div>
+
+                <p id="editStatus" class="edit-status">編集中です。内容を直して「更新する」を押してね。</p>
+
+                <textarea id="memoInput" class="memo-card__textarea" placeholder="ここだけの気持ちを書く…"></textarea>
+                <div class="photo-area">
+                    <label class="photo-button" for="photoInput">
+                        <i class="fa-regular fa-image"></i>
+                        思い出を貼る
+                    </label>
+
+                    <input id="photoInput" class="photo-input" type="file" accept="image/*" multiple>
+                    <p class="photo-area__note">写真は2枚まで</p>
+                </div>
+
+                <div class="hashtag-area">
+                    <div class="hashtag-area__head">
+                        <p class="hashtag-area__title">
+                            <i class="fa-solid fa-hashtag"></i>
+                            よく使うタグ
+                        </p>
+                        <p class="hashtag-area__note">タップで追加</p>
+                    </div>
+
+                    <div id="hashtagSuggestionList" class="hashtag-suggestion-list"></div>
+                </div>
+                <div id="photoPreviewList" class="photo-preview-list"></div>
+                <div class="memo-card__bottom">
+                    <p id="letterCount" class="letter-count">0文字</p>
+                    <div class="memo-card__actions">
+                        <button id="cancelEditButton" class="cancel-edit-button" type="button">編集をやめる</button>
+                        <button id="saveButton" class="save-button">保存する</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 投稿一覧エリア -->
+            <section class="timeline-section">
+                <div class="section-title">
+                    <h2>タイムライン</h2>
+                    <span id="postCount">0件</span>
+                </div>
+
+                <!-- 検索 -->
+                <div class="search-area">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input id="searchInput" class="search-input" type="search" placeholder="言葉や #タグ で検索">
+
+                        <button id="clearSearchButton" class="clear-search-button" type="button">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <p id="searchStatus" class="search-status"></p>
+                </div>
+
+                <div id="timelineList" class="timeline-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
